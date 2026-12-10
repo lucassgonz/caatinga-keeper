@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Caatinga Keeper · Live</title>
+<style>
+  :root {
+    --bg: #0b0f14; --panel: #121821; --panel2: #18202b; --line: #243042;
+    --text: #e6edf3; --muted: #8b98a9; --accent: #f5b544; --ok: #3fb950;
+    --warn: #d29922; --bad: #f85149; --blue: #58a6ff; --violet: #bc8cff;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", Inter, system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, #121821, #0b0f14); }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: conic-gradient(from 200deg, #f5b544, #e3753a, #3fb950, #f5b544);
+    display: grid; place-items: center; font-weight: 800; color: #0b0f14; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
+  h1 small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+  .pill { padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+  .pill.ok { background: rgba(63,185,80,.15); color: var(--ok); border: 1px solid rgba(63,185,80,.4); }
+  .pill.degraded { background: rgba(248,81,73,.15); color: var(--bad); border: 1px solid rgba(248,81,73,.4); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  .spacer { flex: 1; }
+  .meta { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+  main { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; padding: 20px 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+  .card h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600;
+    display: flex; align-items: center; gap: 8px; }
+  .span4 { grid-column: span 4; } .span5 { grid-column: span 5; } .span7 { grid-column: span 7; } .span8 { grid-column: span 8; } .span12 { grid-column: span 12; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  .mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+  .big { font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
+  .ver { display: inline-flex; align-items: center; gap: 10px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; font-family: var(--mono); }
+  .b-v1 { background: rgba(88,166,255,.15); color: var(--blue); }
+  .b-v2 { background: rgba(188,140,255,.18); color: var(--violet); }
+  .b-ok { background: rgba(63,185,80,.15); color: var(--ok); }
+  .b-warn { background: rgba(210,153,34,.15); color: var(--warn); }
+  .b-bad { background: rgba(248,81,73,.15); color: var(--bad); }
+  .b-mute { background: #222c3a; color: var(--muted); }
+  .bar { height: 14px; border-radius: 7px; background: var(--panel2); overflow: hidden; position: relative; margin: 10px 0 6px; }
+  .bar > span { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #e3753a, #f5b544); transition: width .6s; }
+  .bar > i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #fff; opacity: .8; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 6px 8px; border-bottom: 1px solid #1b2430; vertical-align: top; }
+  tr.new td { animation: flash 1.6s ease-out; }
+  @keyframes flash { from { background: rgba(245,181,68,.22); } to { background: transparent; } }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { position: relative; padding: 0 0 14px 22px; border-left: 2px solid var(--line); margin-left: 6px; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .timeline li.redeploy::before { background: var(--bad); } .timeline li.in-place-upgrade::before { background: var(--violet); }
+  .timeline li.initial::before { background: var(--ok); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .scroll { max-height: 330px; overflow: auto; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">K</div>
+  <h1>Caatinga Keeper <small>Soroban vault keeper · event indexer</small></h1>
+  <span id="status" class="pill ok">…</span>
+  <span class="spacer"></span>
+  <span class="meta" id="meta"></span>
+</header>
+<main>
+  <section class="card span5">
+    <h2>Resolved from caatinga.artifacts.json</h2>
+    <div class="kv">
+      <div>Contract</div><div id="c-name" class="mono"></div>
+      <div>Contract ID</div><div id="c-id" class="mono"></div>
+      <div>Artifact wasm</div><div id="c-hash" class="mono"></div>
+      <div>On-chain wasm</div><div id="c-chain" class="mono"></div>
+      <div>Strategy</div><div id="c-strategy"></div>
+      <div>Generation</div><div id="c-gen" class="mono"></div>
+    </div>
+  </section>
+  <section class="card span3" style="grid-column: span 3">
+    <h2>Contract version</h2>
+    <div class="ver"><span class="big" id="v-num">–</span><span id="v-badge"></span></div>
+    <div class="muted" id="v-note" style="margin-top:6px"></div>
+    <h2 style="margin-top:18px">RPC circuit breaker</h2>
+    <div><span class="dot" id="cb-dot"></span> <b id="cb-state"></b> <span class="muted" id="cb-fail"></span></div>
+  </section>
+  <section class="card span4">
+    <h2>Vault state <span class="muted" style="text-transform:none;letter-spacing:0">(live read)</span></h2>
+    <div class="kv">
+      <div>Idle</div><div class="mono" id="s-idle"></div>
+      <div>Deployed</div><div class="mono" id="s-dep"></div>
+      <div>Target</div><div class="mono" id="s-target"></div>
+      <div>Rebalances</div><div class="mono" id="s-reb"></div>
+    </div>
+    <div class="bar"><span id="s-bar"></span><i id="s-tick"></i></div>
+    <div class="muted" style="font-size:12px">deployed share · white tick = target</div>
+  </section>
+
+  <section class="card span7">
+    <h2>Indexed events <span class="muted" id="e-count" style="text-transform:none;letter-spacing:0"></span></h2>
+    <div class="scroll"><table><thead><tr><th>Ledger</th><th>Event</th><th>Schema</th><th>Contract</th><th>Data</th></tr></thead><tbody id="events"></tbody></table></div>
+  </section>
+  <section class="card span5">
+    <h2>Lifecycle (verified on-chain)</h2>
+    <div class="scroll"><ul class="timeline" id="timeline"></ul></div>
+  </section>
+
+  <section class="card span12">
+    <h2>Keeper jobs (idempotent)</h2>
+    <div class="scroll" style="max-height:220px"><table><thead><tr><th>Updated</th><th>Job ID</th><th>Status</th><th>Attempts</th><th>Source</th><th>Moved</th><th>Tx</th><th>Last error</th></tr></thead><tbody id="jobs"></tbody></table></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const short = (s, n = 6) => (s && s.length > 2 * n + 1 ? `${s.slice(0, n)}…${s.slice(-n)}` : s ?? "–");
+const seen = new Set();
+const statusBadge = (s) => ({ confirmed: "b-ok", deduplicated: "b-v2", pending: "b-warn", submitted: "b-warn", failed: "b-bad", skipped: "b-mute" }[s] || "b-mute");
+let firstLoad = true;
+
+async function get(path) {
+  const r = await fetch(path, { cache: "no-store" });
+  return r.json();
+}
+
+async function refresh() {
+  try {
+    const [h, c, e, j] = await Promise.all([get("/health"), get("/contracts"), get("/events?limit=60"), get("/jobs?limit=30")]);
+    const st = $("status");
+    st.textContent = h.status === "ok" ? "operational" : "degraded: " + h.degraded.join(", ");
+    st.className = "pill " + (h.status === "ok" ? "ok" : "degraded");
+    $("meta").textContent = `uptime ${h.uptimeSec}s · ledger ${h.indexer.lastLedger} · ${h.artifacts.network}`;
+
+    const cur = c.current;
+    $("c-name").textContent = `${cur.name} @ ${cur.network}`;
+    $("c-id").textContent = cur.contractId;
+    $("c-hash").textContent = short(cur.wasmHash, 10);
+    const chain = c.onchain.onchainWasmHash;
+    $("c-chain").innerHTML = chain ? `${short(chain, 10)} ${chain === cur.wasmHash ? '<span class="badge b-ok">match</span>' : '<span class="badge b-bad">drift</span>'}` : "–";
+    $("c-strategy").innerHTML = `<span class="badge b-mute">${cur.upgradeStrategy ?? "initial deploy"}</span> <span class="muted">${c.knownContractIds.length} known id(s)</span>`;
+    $("c-gen").textContent = h.artifacts.generation + (h.artifacts.healthy ? "" : "  ⚠ " + h.artifacts.lastError);
+
+    const v = c.onchain.onchainVersion;
+    $("v-num").textContent = v ? "v" + v : "–";
+    $("v-badge").innerHTML = v ? `<span class="badge ${v >= 2 ? "b-v2" : "b-v1"}">${v >= 2 ? "keeper fee + stats()" : "base"}</span>` : "";
+    $("v-note").textContent = "read live via version()";
+
+    const cb = h.rpc.circuit;
+    $("cb-state").textContent = cb.state.toUpperCase();
+    $("cb-dot").style.background = cb.state === "closed" ? "var(--ok)" : cb.state === "open" ? "var(--bad)" : "var(--warn)";
+    $("cb-fail").textContent = cb.consecutiveFailures ? `${cb.consecutiveFailures} consecutive failures` : "";
+
+    const s = h.keeper.lastState;
+    if (s) {
+      const idle = Number(s.idle), dep = Number(s.deployed), tot = idle + dep;
+      $("s-idle").textContent = idle.toLocaleString();
+      $("s-dep").textContent = dep.toLocaleString();
+      $("s-target").textContent = (s.target_bps / 100).toFixed(1) + "% deployed";
+      $("s-reb").textContent = s.rebalances;
+      $("s-bar").style.width = tot ? (100 * dep / tot).toFixed(1) + "%" : "0%";
+      $("s-tick").style.left = (s.target_bps / 100) + "%";
+    }
+
+    $("e-count").textContent = `(${e.events.length} latest)`;
+    $("events").innerHTML = e.events.map((ev) => {
+      const isNew = !firstLoad && !seen.has(ev.id); seen.add(ev.id);
+      const sch = ev.schema.split("@")[1];
+      return `<tr class="${isNew ? "new" : ""}"><td class="mono">${ev.ledger}</td><td><b>${ev.type}</b></td>
+        <td><span class="badge ${sch === "v2" ? "b-v2" : "b-v1"}">${ev.schema}</span></td>
+        <td class="mono">${short(ev.contract_id, 4)}</td><td class="mono">${short(JSON.stringify(ev.data), 40)}</td></tr>`;
+    }).join("");
+
+    $("timeline").innerHTML = c.lifecycle.map((l) => `<li class="${l.kind}"><b>${l.kind}</b>
+      <span class="muted">${new Date(l.at).toLocaleTimeString()}</span><br>
+      <span class="mono">${short(l.contract_id, 6)}</span> · wasm <span class="mono">${short(l.wasm_hash, 5)}</span>
+      ${l.onchain_version ? ` · <span class="badge ${l.onchain_version >= 2 ? "b-v2" : "b-v1"}">v${l.onchain_version}</span>` : ""}
+      ${l.previous_id && l.previous_id !== l.contract_id ? `<br><span class="muted">from ${short(l.previous_id, 6)}</span>` : ""}
+      <br><span class="muted">${l.note ?? ""}</span></li>`).join("") || '<li class="muted">waiting…</li>';
+
+    $("jobs").innerHTML = j.jobs.map((x) => `<tr><td class="mono">${new Date(x.updated_at).toLocaleTimeString()}</td>
+      <td class="mono">${short(x.job_id, 5)}</td><td><span class="badge ${statusBadge(x.status)}">${x.status}</span></td>
+      <td class="mono">${x.attempts}</td><td>${x.source}</td><td class="mono">${x.moved ?? "–"}</td>
+      <td class="mono">${x.tx_hash ? `<a style="color:var(--blue)" target="_blank" href="https://stellar.expert/explorer/testnet/tx/${x.tx_hash}">${short(x.tx_hash, 5)}</a>` : "–"}</td>
+      <td class="muted">${x.last_error ? short(x.last_error, 40) : ""}</td></tr>`).join("");
+    firstLoad = false;
+  } catch (err) {
+    const st = $("status"); st.textContent = "service unreachable"; st.className = "pill degraded";
+  }
+}
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>

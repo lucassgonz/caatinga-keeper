@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Studio</title>
+<style>
+  :root { --bg:#070a0e; --panel:#0e141c; --line:#1f2a38; --text:#e6edf3; --muted:#8b98a9; --accent:#f5b544; --violet:#bc8cff; --ok:#3fb950; --bad:#f85149;
+    --mono: "Cascadia Code","Cascadia Mono",Consolas,monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,sans-serif; }
+  .top { height:72px; display:flex; align-items:center; gap:18px; padding:0 28px; border-bottom:1px solid var(--line);
+    background:linear-gradient(90deg,#111925,#070a0e 70%); }
+  .logo { width:38px; height:38px; border-radius:10px; background:conic-gradient(from 200deg,#f5b544,#e3753a,#3fb950,#f5b544); display:grid; place-items:center; font-weight:800; color:#0b0f14; font-size:20px; }
+  .title { font-size:22px; font-weight:700; }
+  .title small { color:var(--muted); font-weight:400; font-size:15px; margin-left:10px; }
+  .chips { margin-left:auto; display:flex; gap:10px; }
+  .chip { padding:7px 14px; border-radius:999px; border:1px solid var(--line); color:var(--muted); font-size:14px; font-weight:600; transition:all .3s; }
+  .chip.on { color:#0b0f14; background:var(--accent); border-color:var(--accent); box-shadow:0 0 24px rgba(245,181,68,.35); }
+  .chip.done { color:var(--ok); border-color:rgba(63,185,80,.4); }
+  .stage { display:grid; grid-template-columns: 1180px 1fr; gap:16px; padding:16px 20px 0; height:calc(1080px - 72px - 118px); }
+  .frame { border:1px solid var(--line); border-radius:12px; overflow:hidden; position:relative; background:#0b0f14; }
+  .frame iframe { border:0; width:1475px; height:1112px; transform:scale(.8); transform-origin:0 0; }
+  .label { position:absolute; top:10px; right:12px; font:600 12px var(--mono); color:var(--muted); background:rgba(7,10,14,.8); padding:3px 8px; border-radius:6px; border:1px solid var(--line); }
+  .terms { display:grid; grid-template-rows: 1fr 1.25fr; gap:16px; min-height:0; }
+  .term { background:#05080b; border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; min-height:0; }
+  .term header { display:flex; align-items:center; gap:7px; padding:9px 12px; border-bottom:1px solid var(--line); font:600 13px var(--mono); color:var(--muted); }
+  .term header i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .term pre { margin:0; padding:10px 14px; font:13.5px/1.5 var(--mono); overflow:hidden; flex:1; display:flex; flex-direction:column; justify-content:flex-end; }
+  .term pre > div { white-space:pre-wrap; word-break:break-word; }
+  .cmd { color:var(--accent); font-weight:700; }
+  .caption { position:absolute; left:20px; right:20px; bottom:16px; height:86px; border-radius:14px; display:flex; align-items:center; gap:18px; padding:0 26px;
+    background:linear-gradient(90deg,rgba(245,181,68,.16),rgba(14,20,28,.95) 45%); border:1px solid rgba(245,181,68,.35); }
+  .caption .n { font:800 34px "Segoe UI"; color:var(--accent); min-width:44px; }
+  .caption .t { font-size:28px; font-weight:600; letter-spacing:.2px; }
+  .caption .s { font-size:18px; color:var(--muted); margin-top:2px; }
+  #cam { position:absolute; inset:0; transform-origin:0 0; transition:transform 1.3s cubic-bezier(.65,0,.35,1); will-change:transform; }
+  .caption { z-index:5; box-shadow:0 -20px 60px rgba(0,0,0,.55); }
+  .flash { animation: fl .8s ease-out; }
+  @keyframes fl { from { box-shadow:0 0 0 4px rgba(188,140,255,.6);} to { box-shadow:0 0 0 0 rgba(188,140,255,0);} }
+</style>
+</head>
+<body>
+  <div id="cam">
+  <div class="top">
+    <div class="logo">K</div>
+    <div class="title">Caatinga Keeper <small>live on Stellar testnet</small></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="stage">
+    <div class="frame"><iframe id="dash" src="about:blank" style="visibility:hidden"></iframe><div id="wait" style="position:absolute;inset:0;display:grid;place-items:center;color:#8b98a9;font:600 22px var(--mono)">waiting for keeper service…</div><span class="label">localhost:8787 · live dashboard</span></div>
+    <div class="terms">
+      <div class="term"><header><i style="background:#f85149"></i><i style="background:#d29922"></i><i style="background:#3fb950"></i>&nbsp; operator · caatinga cli</header><pre><div id="op"></div></pre></div>
+      <div class="term"><header><i style="background:#f85149"></i><i style="background:#d29922"></i><i style="background:#3fb950"></i>&nbsp; keeper service · npm start</header><pre><div id="svc"></div></pre></div>
+    </div>
+  </div>
+  </div>
+  <div class="caption" id="cap"><div class="n" id="cn"></div><div><div class="t" id="ct"></div><div class="s" id="cs"></div></div></div>
+<script>
+const SCENES = ["Deploy & run", "Upgrade in place", "Redeploy", "Failure handling"];
+const esc = (s) => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const ANSI = { "31":"#f85149", "32":"#3fb950", "33":"#d29922", "35":"#bc8cff", "36":"#58a6ff", "90":"#6e7681" };
+function ansi(line) {
+  let out = "", open = false;
+  for (const part of esc(line).split(/\x1b\[([0-9;]*)m/).entries()) {
+    const [i, p] = part;
+    if (i % 2 === 0) { out += p; continue; }
+    if (open) { out += "</span>"; open = false; }
+    const c = ANSI[p.split(";").pop()];
+    if (c) { out += `<span style="color:${c}">`; open = true; }
+  }
+  return out + (open ? "</span>" : "");
+}
+// camera: zoom regions in studio coordinates [x, y, w, h]
+const REGIONS = { top:[40,155,1145,200], artifact:[40,155,470,200], breaker:[520,155,660,200], events:[40,360,660,205],
+  jobs:[40,560,820,130], dash:[20,88,1180,874], op:[1216,88,684,380], svc:[1216,485,684,477] };
+let lastFocus = "none";
+function focus(name) {
+  const cam = document.getElementById("cam"); const r = REGIONS[name];
+  if (!r) { cam.style.transform = "none"; return; }
+  const [x, y, w, h] = r; const s = Math.min(1820 / w, 900 / h, 2.2);
+  let tx = 960 - s * (x + w / 2), ty = 485 - s * (y + h / 2);
+  tx = Math.min(0, Math.max(1920 * (1 - s), tx)); ty = Math.min(0, Math.max(1080 * (1 - s), ty));
+  cam.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+}
+let lastCap = "", lastReload = 0;
+async function tick() {
+  try {
+    const s = await (await fetch("/state", { cache: "no-store" })).json();
+    if ((s.focus || "none") !== lastFocus) { lastFocus = s.focus || "none"; focus(lastFocus); }
+    if (s.dashReload !== lastReload) { lastReload = s.dashReload; const f = document.getElementById("dash"); f.src = "http://localhost:8787/?r=" + lastReload; f.style.visibility = "visible"; document.getElementById("wait").style.display = "none"; }
+    document.getElementById("chips").innerHTML = SCENES.map((n, i) =>
+      `<span class="chip ${i + 1 === s.scene ? "on" : i + 1 < s.scene ? "done" : ""}">${i + 1}. ${n}</span>`).join("");
+    document.getElementById("op").innerHTML = s.op.slice(-14).map((l) => l.startsWith("$ ") ? `<span class="cmd">${esc(l)}</span>` : ansi(l)).join("\n");
+    document.getElementById("svc").innerHTML = s.svc.slice(-17).map(ansi).join("\n");
+    document.getElementById("cn").textContent = s.scene ? s.scene : "";
+    document.getElementById("ct").textContent = s.caption;
+    document.getElementById("cs").textContent = s.sub || "";
+    if (s.caption !== lastCap) { const c = document.getElementById("cap"); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); lastCap = s.caption; }
+  } catch {}
+}
+setInterval(tick, 300); tick();
+</script>
+</body>
+</html>

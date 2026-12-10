@@ -1,0 +1,56 @@
+20:38:45 INFO  [keeper-svc:signer] keeper key loaded from Stellar CLI identity store identity=keeper address=GD3MOJSNP6JZCZCXTVWQF4SYNB2ZYV7VJDE6ZZ2LIU5RSJQRR56OMFTB
+20:38:45 INFO  [keeper-svc:artifacts] artifact initial contract=vault contractId=CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC wasmHash=6ca6a40c354f generation=1
+20:38:45 INFO  [keeper-svc] resolved contract from Caatinga artifacts contract=vault network=testnet contractId=CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC wasmHash=6ca6a40c354f rpcUrl=http://localhost:8799
+20:38:45 INFO  [keeper-svc:api] API listening on http://localhost:8787
+20:38:45 INFO  [keeper-svc:lifecycle] lifecycle change verified on-chain kind=initial contractId=CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC onchainVersion=1
+20:38:58 INFO  [keeper-svc:indexer] event deposit ledger=6182297 contract=CAC4YDCA schema=deposit@v1 data={"amount":"183807"}
+20:39:01 INFO  [keeper-svc:keeper] drift above threshold, rebalancing driftBps=5999 version=1 jobId=6938860566409695845
+20:39:06 INFO  [keeper-svc:keeper] rebalance confirmed jobId=6938860566409695845 tx=994306478893d60c38eeb7cc66c8d0193728011ef33bd125cf641c5a66cd8d82 moved=110284 ledger=6182299
+20:39:08 INFO  [keeper-svc:indexer] event rebalanced ledger=6182299 contract=CAC4YDCA schema=rebalanced@v1 data={"deployed":"110284","idle":"73523","moved":"110284"}
+20:39:22 INFO  [keeper-svc:artifacts] artifact in-place-upgrade contract=vault contractId=CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC wasmHash=0cb703f5ea9c previousHash=6ca6a40c354f generation=2
+20:39:22 INFO  [keeper-svc:keeper] keeper continues on same contract ID after in-place upgrade contractId=CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC
+20:39:22 INFO  [keeper-svc:lifecycle] lifecycle change verified on-chain kind=in-place-upgrade contractId=CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC onchainVersion=2
+20:39:24 INFO  [keeper-svc:indexer] event upgraded ledger=6182302 contract=CAC4YDCA schema=upgraded@v1 data={"from_version":1,"new_wasm_hash":"0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"}
+20:39:36 INFO  [keeper-svc:indexer] event deposit ledger=6182305 contract=CAC4YDCA schema=deposit@v1 data={"amount":"62111"}
+20:39:37 INFO  [keeper-svc:keeper] drift above threshold, rebalancing driftBps=1515 version=2 jobId=4751498902789735396
+20:39:42 INFO  [keeper-svc:keeper] rebalance confirmed jobId=4751498902789735396 tx=78ad47683b9f049f088399fdb08f7c092e0c45f08bb7c08887922745815f6a12 moved=37266 ledger=6182306
+20:39:43 INFO  [keeper-svc:indexer] event rebalanced ledger=6182306 contract=CAC4YDCA schema=rebalanced@v2 data={"deployed":"147550","fee":"37","idle":"98331","moved":"37266"}
+20:39:58 INFO  [keeper-svc:artifacts] artifact redeploy contract=vault contractId=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF wasmHash=0cb703f5ea9c previousId=CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC generation=3
+20:39:58 WARN  [keeper-svc:keeper] keeper switched to redeployed contract from=CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC to=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF
+20:39:58 INFO  [keeper-svc:lifecycle] lifecycle change verified on-chain kind=redeploy contractId=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF onchainVersion=2
+20:40:11 INFO  [keeper-svc:indexer] event deposit ledger=6182312 contract=CD26YSWD schema=deposit@v1 data={"amount":"82852"}
+20:40:13 INFO  [keeper-svc:keeper] drift above threshold, rebalancing driftBps=5999 version=2 jobId=386967418867111691
+20:40:16 INFO  [keeper-svc:keeper] rebalance confirmed jobId=386967418867111691 tx=0e0453734a327dd083981a16c469f5443061c284a2f8e15391f59087b93b0a18 moved=49711 ledger=6182313
+20:40:18 INFO  [keeper-svc:indexer] event rebalanced ledger=6182313 contract=CD26YSWD schema=rebalanced@v2 data={"deployed":"49711","fee":"49","idle":"33092","moved":"49711"}
+20:40:21 WARN  [keeper-svc:rpc] getEvents failed, retrying attempt=1 of=4 delayMs=170 error=Request failed with status code 503
+20:40:21 WARN  [keeper-svc:rpc] getEvents failed, retrying attempt=2 of=4 delayMs=152 error=Request failed with status code 503
+20:40:21 WARN  [keeper-svc:rpc] getEvents failed, retrying attempt=3 of=4 delayMs=205 error=Request failed with status code 503
+20:40:21 ERROR [keeper-svc:rpc] circuit "soroban-rpc" OPEN failures=4 cooldownMs=10000
+20:40:21 WARN  [keeper-svc:rpc] read state failed, retrying attempt=1 of=4 delayMs=290 error=Request failed with status code 503
+20:40:21 ERROR [keeper-svc:indexer] indexer tick failed (will retry) error=circuit "soroban-rpc" is open; retry in 10s
+20:40:21 ERROR [keeper-svc:keeper] keeper tick failed (will retry next interval) error=circuit "soroban-rpc" is open; retry in 10s
+20:40:31 ERROR [keeper-svc:rpc] circuit "soroban-rpc" OPEN failures=5 cooldownMs=10000
+20:40:31 WARN  [keeper-svc:rpc] read state failed, retrying attempt=1 of=4 delayMs=236 error=Request failed with status code 503
+20:40:42 INFO  [keeper-svc:rpc] circuit "soroban-rpc" closed (recovered)
+20:40:42 INFO  [keeper-svc:keeper] drift above threshold, rebalancing driftBps=3004 version=2 jobId=3852010616631341284
+20:40:43 INFO  [keeper-svc:indexer] event deposit ledger=6182315 contract=CD26YSWD schema=deposit@v1 data={"amount":"83137"}
+20:40:46 INFO  [keeper-svc:indexer] event rebalanced ledger=6182319 contract=CD26YSWD schema=rebalanced@v2 data={"deployed":"99564","fee":"49","idle":"66327","moved":"49853"}
+20:40:46 INFO  [keeper-svc:keeper] rebalance confirmed jobId=3852010616631341284 tx=003646c20ac1dd29a3cbc4b0bbcfd3d6886c4a9e6142523da4c47462787b1141 moved=49853 ledger=6182319
+20:40:57 INFO  [keeper-svc:signer] keeper key loaded from Stellar CLI identity store identity=keeper address=GD3MOJSNP6JZCZCXTVWQF4SYNB2ZYV7VJDE6ZZ2LIU5RSJQRR56OMFTB
+20:40:57 INFO  [keeper-svc:artifacts] artifact initial contract=vault contractId=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF wasmHash=0cb703f5ea9c generation=1
+20:40:57 INFO  [keeper-svc] resolved contract from Caatinga artifacts contract=vault network=testnet contractId=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF wasmHash=0cb703f5ea9c rpcUrl=http://localhost:8799
+20:40:57 INFO  [keeper-svc:api] API listening on http://localhost:8787
+20:40:57 INFO  [keeper-svc:lifecycle] lifecycle change verified on-chain kind=initial contractId=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF onchainVersion=2
+20:40:57 INFO  [keeper-svc:indexer] event deposit ledger=6182321 contract=CD26YSWD schema=deposit@v1 data={"amount":"83047"}
+20:40:57 INFO  [keeper-svc:keeper] drift above threshold, rebalancing driftBps=2000 version=2 jobId=580950000615412811
+20:41:01 ERROR [keeper-svc:keeper] FAULT INJECTION: crashing after tx landed, before recording it jobId=580950000615412811 tx=8318d0e01b25745ba17d7e765d09a0b97c907e006b65944c4cf5caaedc3a0dfa
+20:41:05 INFO  [keeper-svc:signer] keeper key loaded from Stellar CLI identity store identity=keeper address=GD3MOJSNP6JZCZCXTVWQF4SYNB2ZYV7VJDE6ZZ2LIU5RSJQRR56OMFTB
+20:41:05 INFO  [keeper-svc:artifacts] artifact initial contract=vault contractId=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF wasmHash=0cb703f5ea9c generation=1
+20:41:05 INFO  [keeper-svc] resolved contract from Caatinga artifacts contract=vault network=testnet contractId=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF wasmHash=0cb703f5ea9c rpcUrl=http://localhost:8799
+20:41:05 WARN  [keeper-svc:keeper] resuming unfinished jobs from previous run count=1
+20:41:05 INFO  [keeper-svc:api] API listening on http://localhost:8787
+20:41:05 INFO  [keeper-svc:lifecycle] lifecycle change verified on-chain kind=initial contractId=CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF onchainVersion=2
+20:41:05 WARN  [keeper-svc:keeper] job already executed on-chain; marked deduplicated jobId=580950000615412811
+20:41:05 INFO  [keeper-svc:indexer] event rebalanced ledger=6182322 contract=CD26YSWD schema=rebalanced@v2 data={"deployed":"149362","fee":"49","idle":"99527","moved":"49798"}
+20:41:16 INFO  [keeper-svc:keeper] rebalance confirmed jobId=4330667783610607993 tx=c57a4095e798642717ccb5008ba15fc0bb1170482173d83e7a8f730b12365bb3 moved=-29 ledger=6182325
+20:41:18 INFO  [keeper-svc:indexer] event rebalanced ledger=6182325 contract=CD26YSWD schema=rebalanced@v2 data={"deployed":"149333","fee":"0","idle":"99556","moved":"-29"}

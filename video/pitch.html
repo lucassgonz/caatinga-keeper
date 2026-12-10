@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Pitch scenes</title>
+<style>
+  :root { --bg:#06090d; --panel:#0e141c; --line:#1f2a38; --text:#e6edf3; --muted:#8b98a9; --amber:#f5b544; --orange:#e3753a; --green:#3fb950; --red:#f85149; --blue:#58a6ff; --violet:#bc8cff;
+    --mono:"Cascadia Code","Cascadia Mono",Consolas,monospace; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; }
+  #bg { position:absolute; inset:0; background:
+      radial-gradient(900px 600px at 20% 15%, rgba(245,181,68,.10), transparent 60%),
+      radial-gradient(900px 700px at 85% 80%, rgba(63,185,80,.08), transparent 60%); }
+  #grid { position:absolute; inset:-200px; background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:64px 64px; transform:perspective(900px) rotateX(55deg) translateY(380px); transform-origin:center; animation: drift 30s linear infinite; mask-image:linear-gradient(to top, black, transparent 70%); }
+  @keyframes drift { to { background-position:0 640px; } }
+  .scene { position:absolute; inset:0; display:none; }
+  .scene.on { display:block; }
+  .a { opacity:0; }  /* animated elements start hidden; JS timeline reveals them */
+  .center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; }
+  h1 { font-size:96px; line-height:1.02; letter-spacing:-2.5px; margin:0; font-weight:800; }
+  h2 { font-size:60px; line-height:1.1; letter-spacing:-1.2px; margin:0; font-weight:750; }
+  .grad { background:linear-gradient(90deg,#f5b544,#e3753a 50%,#3fb950); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .muted { color:var(--muted); }
+  .kicker { font:700 22px var(--mono); letter-spacing:5px; text-transform:uppercase; color:var(--amber); }
+  /* ---------- hook ---------- */
+  .code { position:absolute; left:50%; top:360px; transform:translateX(-50%); width:1180px; background:#0b1018; border:1px solid var(--line); border-radius:18px; padding:40px 48px; font:500 44px var(--mono); box-shadow:0 40px 120px rgba(0,0,0,.6); }
+  .code .kw { color:var(--violet); } .code .str { color:var(--amber); } .code .id { color:var(--blue); }
+  .code .bar { position:absolute; top:16px; left:20px; display:flex; gap:8px; } .code .bar i { width:12px; height:12px; border-radius:50%; background:#2a3442; }
+  .caret { display:inline-block; width:22px; height:48px; background:var(--amber); vertical-align:-8px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .strike { position:absolute; left:40px; right:40px; top:50%; height:6px; background:var(--red); transform-origin:left; transform:scaleX(0); border-radius:3px; box-shadow:0 0 30px var(--red); }
+  .toast { position:absolute; right:180px; top:180px; background:rgba(14,20,28,.95); border:1px solid rgba(245,181,68,.5); border-radius:14px; padding:18px 26px; font:600 28px var(--mono); color:var(--amber); }
+  .toast small { display:block; color:var(--muted); font:400 20px "Segoe UI"; margin-top:4px; }
+  .pulse { position:absolute; left:50%; transform:translateX(-50%); top:620px; width:1180px; height:160px; }
+  .status { position:absolute; left:50%; transform:translateX(-50%); top:800px; font:700 30px var(--mono); letter-spacing:2px; }
+  .dot { display:inline-block; width:18px; height:18px; border-radius:50%; margin-right:14px; vertical-align:2px; }
+  .shake { animation: shake .5s; }
+  @keyframes shake { 20%{transform:translate(calc(-50% - 14px),0)} 40%{transform:translate(calc(-50% + 12px),0)} 60%{transform:translate(calc(-50% - 8px),0)} 80%{transform:translate(calc(-50% + 4px),0)} }
+  /* ---------- problem ---------- */
+  .cards { position:absolute; left:50%; top:250px; transform:translateX(-50%); display:grid; grid-template-columns:repeat(3,520px); gap:36px; }
+  .card { background:rgba(14,20,28,.92); border:1px solid var(--line); border-radius:22px; padding:34px 36px; height:360px; position:relative; overflow:hidden; transition:border-color .5s, box-shadow .5s; }
+  .card .ic { font-size:54px; } .card h3 { font-size:40px; margin:14px 0 6px; }
+  .card .st { font:700 22px var(--mono); letter-spacing:1.5px; margin-top:10px; color:var(--green); }
+  .card .msg { font:500 22px var(--mono); color:var(--muted); margin-top:18px; line-height:1.45; min-height:66px; }
+  .card svg { position:absolute; left:0; right:0; bottom:24px; width:100%; height:70px; }
+  .card.dead { border-color:rgba(248,81,73,.7); box-shadow:0 0 60px rgba(248,81,73,.18); }
+  .card.dead .st { color:var(--red); }
+  .card.dead .msg { color:#ffb3ad; }
+  .headline { position:absolute; left:0; right:0; top:720px; text-align:center; }
+  /* ---------- solution ---------- */
+  .file { position:absolute; left:120px; top:250px; width:560px; background:#0b1018; border:1px solid rgba(245,181,68,.55); border-radius:20px; padding:26px 30px; font:500 23px/1.6 var(--mono); box-shadow:0 0 80px rgba(245,181,68,.12); }
+  .file .t { font:700 26px var(--mono); color:var(--amber); margin-bottom:12px; }
+  .file .k { color:var(--blue); } .file .v { color:#c9d1d9; } .file .hl { background:rgba(245,181,68,.18); border-radius:6px; }
+  .cmd { position:absolute; left:120px; font:700 24px var(--mono); color:var(--text); background:rgba(14,20,28,.92); border:1px solid var(--line); border-radius:12px; padding:12px 18px; }
+  .hub { position:absolute; left:900px; top:420px; width:250px; height:250px; border-radius:60px; background:conic-gradient(from 200deg,#f5b544,#e3753a,#3fb950,#f5b544); display:grid; place-items:center;
+    font:900 120px "Segoe UI"; color:#0b0f14; box-shadow:0 30px 120px rgba(245,181,68,.35); }
+  .hubl { position:absolute; left:870px; top:690px; width:310px; text-align:center; font:700 30px "Segoe UI"; }
+  .mod { position:absolute; left:1330px; width:470px; background:rgba(14,20,28,.94); border:1px solid var(--line); border-radius:16px; padding:18px 24px; }
+  .mod b { font-size:28px; display:block; } .mod span { font-size:21px; color:var(--muted); }
+  .mod .ok { float:right; color:var(--green); font:700 22px var(--mono); }
+  svg.links { position:absolute; inset:0; width:1920px; height:1080px; pointer-events:none; }
+  .chips { position:absolute; left:0; right:0; top:930px; display:flex; justify-content:center; gap:24px; }
+  .chip { font:700 26px "Segoe UI"; padding:14px 26px; border-radius:999px; background:rgba(245,181,68,.12); border:1px solid rgba(245,181,68,.5); color:var(--amber); }
+  /* ---------- close ---------- */
+  .uses { position:absolute; left:50%; top:220px; transform:translateX(-50%); display:grid; grid-template-columns:repeat(4,360px); gap:28px; }
+  .use { background:rgba(14,20,28,.92); border:1px solid var(--line); border-radius:22px; padding:34px 30px; text-align:center; }
+  .use .ic { font-size:64px; } .use b { display:block; font-size:34px; margin-top:12px; } .use span { color:var(--muted); font-size:21px; }
+  .proofs { position:absolute; left:50%; top:560px; transform:translateX(-50%); display:flex; gap:22px; }
+  .proof { font:600 26px "Segoe UI"; padding:16px 26px; border-radius:16px; background:rgba(63,185,80,.1); border:1px solid rgba(63,185,80,.45); }
+  .final { position:absolute; inset:0; display:grid; place-items:center; background:var(--bg); }
+  .logo { width:150px; height:150px; border-radius:40px; background:conic-gradient(from 200deg,#f5b544,#e3753a,#3fb950,#f5b544); display:grid; place-items:center; font:900 84px "Segoe UI"; color:#0b0f14; margin:0 auto 34px; box-shadow:0 30px 120px rgba(245,181,68,.3); }
+  .url { font:700 34px var(--mono); color:var(--amber); margin-top:34px; }
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="grid"></div>
+
+<!-- ================= HOOK ================= -->
+<section class="scene" id="hook">
+  <div class="kicker a center" data-t="0.02" style="top:220px">Soroban · smart-contract lifecycle</div>
+  <div class="code a" data-t="0.04" id="code"><div class="bar"><i></i><i></i><i></i></div>
+    <span id="typed"></span><span class="caret"></span><div class="strike" id="strike"></div></div>
+  <div class="toast a" data-t="0.42" data-from="right">⟳ ctg upgrade vault<small>new wasm · new address</small></div>
+  <svg class="pulse a" data-t="0.08" viewBox="0 0 1180 160"><path id="pulsepath" d="" fill="none" stroke="#3fb950" stroke-width="5" stroke-linejoin="round"/></svg>
+  <div class="status a" data-t="0.1" id="status"><span class="dot" style="background:var(--green)" id="sdot"></span><span id="stext">BACKEND · ONLINE</span></div>
+  <div class="center a" data-t="0.78" style="top:960px;width:1600px"><h2>One hardcoded address away from <span style="color:var(--red)">going dark.</span></h2></div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="scene" id="problem">
+  <div class="kicker a center" data-t="0.0" style="top:160px">What breaks when a contract changes</div>
+  <div class="cards">
+    <div class="card a" data-t="0.02" id="c1"><div class="ic">⚙️</div><h3>Keeper</h3><div class="st">● RUNNING</div><div class="msg">rebalance ok · ledger 6181861</div><svg viewBox="0 0 520 70"><polyline fill="none" stroke="#3fb950" stroke-width="3" points=""/></svg></div>
+    <div class="card a" data-t="0.06" id="c2"><div class="ic">🗂️</div><h3>Indexer</h3><div class="st">● RUNNING</div><div class="msg">+12 events / min</div><svg viewBox="0 0 520 70"><polyline fill="none" stroke="#3fb950" stroke-width="3" points=""/></svg></div>
+    <div class="card a" data-t="0.10" id="c3"><div class="ic">🤖</div><h3>Bot</h3><div class="st">● RUNNING</div><div class="msg">signing tx for CDGA…6PW</div><svg viewBox="0 0 520 70"><polyline fill="none" stroke="#3fb950" stroke-width="3" points=""/></svg></div>
+  </div>
+  <div class="headline a" data-t="0.66"><h2>On Soroban, upgrades are a <span class="grad">feature</span>.</h2>
+    <h2 class="muted" style="margin-top:16px;font-size:50px">Most backends treat them like an <span style="color:var(--red)">outage</span>.</h2></div>
+</section>
+
+<!-- ================= SOLUTION ================= -->
+<section class="scene" id="solution">
+  <div class="kicker a" data-t="0.0" style="position:absolute;left:120px;top:120px">The insight</div>
+  <h2 class="a" data-t="0.02" style="position:absolute;left:120px;top:160px">Caatinga already knows the truth.</h2>
+  <div class="cmd a" data-t="0.08" data-from="left" style="top:800px">$ ctg deploy</div>
+  <div class="cmd a" data-t="0.12" data-from="left" style="top:870px">$ ctg upgrade</div>
+  <div class="cmd a" data-t="0.16" data-from="left" style="top:940px">$ ctg deploy --upgrade</div>
+  <div class="file a" data-t="0.06"><div class="t">caatinga.artifacts.json</div>
+    <div>"testnet": {</div>
+    <div>&nbsp;&nbsp;"vault": {</div>
+    <div class="hl a" data-t="0.22" style="opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"contractId"</span>: <span class="v">"CC6X…NKPI"</span>,</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"wasmHash"</span>: <span class="v">"0cb7…93fc"</span>,</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"upgradeStrategy"</span>: <span class="v">"redeploy"</span>,</div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"history"</span>: [ <span class="muted">v1 · in-place · …</span> ]</div>
+    <div>&nbsp;&nbsp;}</div><div>}</div>
+  </div>
+  <svg class="links" id="links"></svg>
+  <div class="hub a" data-t="0.34" data-pop="1">K</div>
+  <div class="hubl a" data-t="0.36">Caatinga Keeper<div class="muted" style="font:500 20px 'Segoe UI';margin-top:4px">live control plane</div></div>
+  <div class="mod a" data-t="0.46" data-from="right" style="top:250px"><span class="ok">hot reload</span><b>Artifact resolver</b><span>no hardcoded IDs · validated</span></div>
+  <div class="mod a" data-t="0.56" data-from="right" style="top:380px"><span class="ok">✓ match</span><b>On-chain verification</b><span>wasm hash checked before trust</span></div>
+  <div class="mod a" data-t="0.64" data-from="right" style="top:510px"><span class="ok">idempotent</span><b>Keeper</b><span>rebalance(job_id), once</span></div>
+  <div class="mod a" data-t="0.70" data-from="right" style="top:640px"><span class="ok">exactly-once</span><b>Indexer + API</b><span>events v1 + v2 · dashboard</span></div>
+  <div class="chips"><span class="chip a" data-t="0.80">No hardcoded IDs</span><span class="chip a" data-t="0.84">Reloads on change</span><span class="chip a" data-t="0.88">Verified on-chain</span></div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="scene" id="close">
+  <div class="kicker a center" data-t="0.0" style="top:150px">Lifecycle-safe infrastructure for Soroban</div>
+  <div class="uses">
+    <div class="use a" data-t="0.04"><div class="ic">⚙️</div><b>Keepers</b><span>rebalancing, upkeep</span></div>
+    <div class="use a" data-t="0.08"><div class="ic">💧</div><b>Liquidators</b><span>health-factor bots</span></div>
+    <div class="use a" data-t="0.12"><div class="ic">📡</div><b>Oracles</b><span>relayers, feeds</span></div>
+    <div class="use a" data-t="0.16"><div class="ic">🗂️</div><b>Indexers</b><span>events, analytics</span></div>
+  </div>
+  <div class="proofs">
+    <div class="proof a" data-t="0.30">🔐 Keys never touch the repo</div>
+    <div class="proof a" data-t="0.38">🧾 Every claim = a testnet tx</div>
+    <div class="proof a" data-t="0.46">🌵 Friction log → Caatinga</div>
+  </div>
+  <div class="final a" data-t="0.62" id="final"><div style="text-align:center">
+    <div class="logo">K</div>
+    <h1>Caatinga <span class="grad">Keeper</span></h1>
+    <h2 class="a" data-t="0.72" style="margin-top:26px;font-weight:600">Contracts change. <span class="grad">Your backend doesn't break.</span></h2>
+    <div class="url a" data-t="0.80">github.com/lucassgonz/caatinga-keeper</div>
+  </div></div>
+</section>
+
+<script>
+const q = new URLSearchParams(location.search);
+const sceneId = q.get("scene") || "hook";
+const D = Number(q.get("d") || 10) * 1000;      // scene duration (ms), from the narration length
+const scene = document.getElementById(sceneId);
+scene.classList.add("on");
+const at = (frac, fn) => setTimeout(fn, frac * D);
+const ease = "cubic-bezier(.2,.8,.2,1)";
+
+// generic reveal timeline
+for (const el of scene.querySelectorAll(".a")) {
+  const t = Number(el.dataset.t || 0);
+  at(t, () => {
+    const from = el.dataset.from;
+    const base = getComputedStyle(el).transform === "none" ? "" : getComputedStyle(el).transform;
+    const k0 = from === "left" ? "translateX(-60px)" : from === "right" ? "translateX(60px)" : el.dataset.pop ? "scale(.6)" : "translateY(26px)";
+    el.animate([{ opacity: 0, transform: `${base} ${k0}`, filter: "blur(6px)" }, { opacity: 1, transform: `${base}`, filter: "blur(0)" }],
+      { duration: 700, easing: ease, fill: "forwards" });
+  });
+}
+
+// ---- hook specifics ----
+if (sceneId === "hook") {
+  const line = '<span class="kw">const</span> <span class="id">VAULT_ID</span> = <span class="str">"CDGAVFB5…A6PW"</span>;';
+  const plain = 'const VAULT_ID = "CDGAVFB5…A6PW";';
+  let i = 0; const typed = document.getElementById("typed");
+  at(0.06, () => { const iv = setInterval(() => { i++; typed.textContent = plain.slice(0, i); if (i >= plain.length) { clearInterval(iv); typed.innerHTML = line; } }, (0.22 * D) / plain.length); });
+  // heartbeat line
+  const path = document.getElementById("pulsepath"); let x = 0, pts = [], dead = false;
+  const iv2 = setInterval(() => {
+    x += 8; const beat = !dead && (x % 240) > 120 && (x % 240) < 168;
+    const y = dead ? 80 : beat ? 80 + Math.sin((x % 240 - 120) / 48 * Math.PI * 2) * -60 : 80 + (Math.random() - .5) * 4;
+    pts.push([x % 1180, y]); if (x % 1180 < 8) pts = [];
+    path.setAttribute("d", pts.map((p, k) => (k ? "L" : "M") + p[0] + " " + p[1]).join(" "));
+  }, 16);
+  at(0.5, () => {
+    document.getElementById("strike").animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 500, easing: ease, fill: "forwards" });
+    const c = document.getElementById("code"); c.style.borderColor = "rgba(248,81,73,.8)"; c.classList.add("shake");
+    document.getElementById("typed").style.opacity = .45;
+  });
+  at(0.56, () => { dead = true; path.setAttribute("stroke", "#f85149");
+    document.getElementById("sdot").style.background = "var(--red)"; const s = document.getElementById("stext"); s.textContent = "BACKEND · CONTRACT NOT FOUND"; s.style.color = "var(--red)"; });
+}
+
+// ---- problem specifics ----
+if (sceneId === "problem") {
+  const lines = [...scene.querySelectorAll(".card polyline")]; const deadSet = new Set(); let tick = 0;
+  setInterval(() => { tick++; lines.forEach((pl, k) => { const pts = []; for (let i = 0; i <= 26; i++) {
+      const dead = deadSet.has(k); const y = dead ? 60 : 35 + Math.sin((i + tick * .6 + k * 3) * .7) * 14 + Math.random() * 6; pts.push(`${i * 20},${y}`); }
+      pl.setAttribute("points", pts.join(" ")); }); }, 60);
+  const kill = (k, msg) => { const c = document.getElementById("c" + (k + 1)); c.classList.add("dead"); c.querySelector(".st").textContent = "✕ FAILING";
+    c.querySelector(".msg").textContent = msg; c.querySelector("polyline").setAttribute("stroke", "#f85149"); deadSet.add(k);
+    c.animate([{ transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "none" }], { duration: 300 }); };
+  at(0.16, () => kill(0, "rebalance failed: contract not found"));
+  at(0.30, () => kill(1, "0 events since upgrade"));
+  at(0.44, () => kill(2, "signing for a replaced contract"));
+}
+
+// ---- solution specifics: animated links with travelling pulses ----
+if (sceneId === "solution") {
+  const svg = document.getElementById("links");
+  const mk = (d, t, color = "#f5b544") => at(t, () => {
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); p.setAttribute("fill", "none");
+    p.setAttribute("stroke", color); p.setAttribute("stroke-width", "3"); p.setAttribute("opacity", ".55"); svg.appendChild(p);
+    const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+    p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 800, easing: ease, fill: "forwards" });
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle"); dot.setAttribute("r", "7"); dot.setAttribute("fill", color); svg.appendChild(dot);
+    let s = 0; setInterval(() => { s = (s + 0.012) % 1; const pt = p.getPointAtLength(s * L); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y); }, 16);
+  });
+  mk("M 420 800 C 420 760, 420 700, 420 640", 0.18);
+  mk("M 680 450 C 780 450, 800 545, 900 545", 0.30);
+  mk("M 1150 545 C 1240 545, 1240 300, 1330 300", 0.46, "#3fb950");
+  mk("M 1150 545 C 1240 545, 1240 430, 1330 430", 0.56, "#3fb950");
+  mk("M 1150 545 C 1240 545, 1240 560, 1330 560", 0.64, "#3fb950");
+  mk("M 1150 545 C 1240 545, 1240 690, 1330 690", 0.70, "#3fb950");
+}
+
+// ---- close specifics: everything fades to the final card ----
+if (sceneId === "close") {
+  at(0.6, () => { for (const el of scene.querySelectorAll(".uses, .proofs, .kicker")) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: "forwards" }); });
+}
+window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[package]
+name = "vault"
+version = "0.1.0"
+rust-version = "1.91.1"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# The demo flips `default` between [] (v1) and ["v2"] (v2) with
+# `npm run contract:v1` / `npm run contract:v2`, then runs `ctg upgrade vault`.
+default = ["v2"]
+v2 = []
+
+[dependencies]
+soroban-sdk = "27.0.6"
+
+[dev-dependencies]
+soroban-sdk = { version = "27.0.6", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true

@@ -1,0 +1,60 @@
+$ npm run contract:v1
+vault source set to v1
+$ npx ctg build vault
+✔ Contract built: vault
+ℹ   WASM: ./contracts/vault/target/wasm32v1-none/release/vault.wasm
+$ npx ctg deploy vault --network testnet --source deployer
+ℹ Network: testnet (flag)
+✔ Deploy complete
+ℹ [deployed] vault
+ℹ   Contract ID: CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC
+ℹ Artifacts updated: caatinga.artifacts.json
+ℹ Bindings generation skipped (--no-generate).
+ℹ Next:
+ℹ   npx ctg generate vault --network testnet
+ℹ   npm run dev
+$ npm start
+$ npm run traffic
+20:38:53 INFO  [traffic] keeper key loaded from Stellar CLI identity store identity=deployer address=GDCAY7XLC5NUKIN5UH54NZ7TW5CKULWDOYNGVBAVG7BPMZ3BXXRXVVON
+20:38:56 INFO  [traffic] deposit confirmed contractId=CAC4YDCA amount=183807 tx=1419426b3f32285b466785bf3630865cb7d87fd9eeecbd62fcd20efe632f8d94
+$ npm run contract:v2
+vault source set to v2
+$ npx ctg upgrade vault --network testnet --source deployer
+ℹ Network: testnet (flag)
+✔ Upgrade complete
+ℹ Contract: vault
+ℹ Contract ID: CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC
+ℹ WASM hash: 0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc
+ℹ Artifacts updated: C:\Users\GonLu\Documents\caatinga-keeper\caatinga.artifacts.json
+$ npm run traffic
+20:39:31 INFO  [traffic] keeper key loaded from Stellar CLI identity store identity=deployer address=GDCAY7XLC5NUKIN5UH54NZ7TW5CKULWDOYNGVBAVG7BPMZ3BXXRXVVON
+20:39:36 INFO  [traffic] deposit confirmed contractId=CAC4YDCA amount=62111 tx=d1d6433d1b5c542eb940dfe0cb13ab8457baaf66e72c74bb84792c3a86259364
+$ npx ctg deploy vault --upgrade --network testnet --source deployer
+ℹ Network: testnet (flag)
+✔ Deploy complete
+ℹ [deployed] vault
+ℹ   Contract ID: CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF
+ℹ Artifacts updated: caatinga.artifacts.json
+ℹ Bindings generation skipped (--no-generate).
+ℹ Next:
+ℹ   npx ctg generate vault --network testnet
+ℹ   npm run dev
+$ npm run traffic
+20:40:05 INFO  [traffic] keeper key loaded from Stellar CLI identity store identity=deployer address=GDCAY7XLC5NUKIN5UH54NZ7TW5CKULWDOYNGVBAVG7BPMZ3BXXRXVVON
+20:40:12 INFO  [traffic] deposit confirmed contractId=CD26YSWD amount=82852 tx=cc167f0ffc0149406e132afd9a9d486d7a9bd9ef6ccdd09a85b8fdf8c2fd9821
+$ curl -X POST localhost:8799/__chaos/down
+$ npm run traffic   # deposit via another RPC
+20:40:23 INFO  [traffic] keeper key loaded from Stellar CLI identity store identity=deployer address=GDCAY7XLC5NUKIN5UH54NZ7TW5CKULWDOYNGVBAVG7BPMZ3BXXRXVVON
+20:40:26 INFO  [traffic] deposit confirmed contractId=CD26YSWD amount=83137 tx=65c03a32e570fe7bba22f0d440cbf04cb8f83dff77086309b83b8c59f352eb58
+$ curl -X POST localhost:8799/__chaos/up
+$ kill keeper-service
+$ npm run traffic
+20:40:50 INFO  [traffic] keeper key loaded from Stellar CLI identity store identity=deployer address=GDCAY7XLC5NUKIN5UH54NZ7TW5CKULWDOYNGVBAVG7BPMZ3BXXRXVVON
+20:40:56 INFO  [traffic] deposit confirmed contractId=CD26YSWD amount=83047 tx=e97229f3af6eccc9ba43da0057a501e3d5bec170a669acfb58ae48623e86aba2
+$ FAULT_CRASH_AFTER_SUBMIT=1 npm start
+  -> process died (exit 137)
+$ npm start
+$ curl -X POST localhost:8787/jobs/rebalance -H "Idempotency-Key: demo-1796935274212"
+  HTTP 202  job=4330667783610607993 status=confirmed
+$ curl -X POST localhost:8787/jobs/rebalance -H "Idempotency-Key: demo-1796935274212"
+  HTTP 200  idempotent-replay: true  job=4330667783610607993 status=confirmed

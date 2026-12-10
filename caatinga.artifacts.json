@@ -1,0 +1,231 @@
+{
+  "project": "caatinga-keeper",
+  "networks": {
+    "testnet": {
+      "contracts": {
+        "vault": {
+          "contractId": "CD26YSWD3CR6B7SDBXFFZNHQ36GASPEXUJK2C2QEDWQNMAJOT4WJUECF",
+          "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+          "deployedAt": "2026-12-10T20:39:58.115Z",
+          "sourcePath": "./contracts/vault",
+          "wasmPath": "./contracts/vault/target/wasm32v1-none/release/vault.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "admin": "GDCAY7XLC5NUKIN5UH54NZ7TW5CKULWDOYNGVBAVG7BPMZ3BXXRXVVON",
+            "keeper": "GD3MOJSNP6JZCZCXTVWQF4SYNB2ZYV7VJDE6ZZ2LIU5RSJQRR56OMFTB",
+            "target_bps": 6000
+          },
+          "history": [
+            {
+              "contractId": "CDGAVFB5ZU33TADGBY7VNEOMOPUMX2DIS6U3BW534WU5DXHADVJ7A6PW",
+              "wasmHash": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04",
+              "deployedAt": "2026-12-10T19:55:17.372Z",
+              "supersededAt": "2026-12-10T20:03:16.461Z",
+              "reason": "upgrade",
+              "upgradeType": "in-place",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T19:55:17.370Z",
+                "checksum": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04"
+              }
+            },
+            {
+              "contractId": "CDGAVFB5ZU33TADGBY7VNEOMOPUMX2DIS6U3BW534WU5DXHADVJ7A6PW",
+              "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+              "deployedAt": "2026-12-10T20:03:16.460Z",
+              "supersededAt": "2026-12-10T20:06:57.674Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:03:16.459Z",
+                "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+              }
+            },
+            {
+              "contractId": "CDSXLZDKYTSZHG5GNJ4XVG5WFPOPKHXFQCRRIX4KYRPGSWW6ZTGSRLIX",
+              "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+              "deployedAt": "2026-12-10T20:06:57.674Z",
+              "supersededAt": "2026-12-10T20:13:30.248Z",
+              "reason": "force-redeploy",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:06:57.670Z",
+                "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+              }
+            },
+            {
+              "contractId": "CBBYTZSLUPIPTGRTLLQDD6XVUBBKQTR362MQQDDAVNRUPMMYGKNAT2BY",
+              "wasmHash": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04",
+              "deployedAt": "2026-12-10T20:13:30.248Z",
+              "supersededAt": "2026-12-10T20:14:02.287Z",
+              "reason": "upgrade",
+              "upgradeType": "in-place",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:13:30.246Z",
+                "checksum": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04"
+              }
+            },
+            {
+              "contractId": "CBBYTZSLUPIPTGRTLLQDD6XVUBBKQTR362MQQDDAVNRUPMMYGKNAT2BY",
+              "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+              "deployedAt": "2026-12-10T20:14:02.285Z",
+              "supersededAt": "2026-12-10T20:14:37.911Z",
+              "reason": "force-redeploy",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:14:02.284Z",
+                "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+              }
+            },
+            {
+              "contractId": "CBBVVYLH7DD6BNF47YITCLO77BQADUSXJYHQZXF34Z7RQ5ZSIS6NN2UO",
+              "wasmHash": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04",
+              "deployedAt": "2026-12-10T20:14:37.911Z",
+              "supersededAt": "2026-12-10T20:15:01.658Z",
+              "reason": "upgrade",
+              "upgradeType": "in-place",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:14:37.909Z",
+                "checksum": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04"
+              }
+            },
+            {
+              "contractId": "CBBVVYLH7DD6BNF47YITCLO77BQADUSXJYHQZXF34Z7RQ5ZSIS6NN2UO",
+              "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+              "deployedAt": "2026-12-10T20:15:01.656Z",
+              "supersededAt": "2026-12-10T20:15:26.526Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:15:01.655Z",
+                "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+              }
+            },
+            {
+              "contractId": "CC6X3AGR6IVAMIB7GPYOQ7UATO27XZGJQUBR6MSR3OTWQNJXSL37NKPI",
+              "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+              "deployedAt": "2026-12-10T20:15:26.526Z",
+              "supersededAt": "2026-12-10T20:34:48.529Z",
+              "reason": "force-redeploy",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:15:26.524Z",
+                "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+              }
+            },
+            {
+              "contractId": "CBGOM2MT67VSCYGVAGMSXFDNEL3IPZAFNTIPTQEBPHVVDYYVQILNES2I",
+              "wasmHash": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04",
+              "deployedAt": "2026-12-10T20:34:48.529Z",
+              "supersededAt": "2026-12-10T20:35:26.898Z",
+              "reason": "upgrade",
+              "upgradeType": "in-place",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:34:48.527Z",
+                "checksum": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04"
+              }
+            },
+            {
+              "contractId": "CBGOM2MT67VSCYGVAGMSXFDNEL3IPZAFNTIPTQEBPHVVDYYVQILNES2I",
+              "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+              "deployedAt": "2026-12-10T20:35:26.897Z",
+              "supersededAt": "2026-12-10T20:36:03.237Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:35:26.896Z",
+                "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+              }
+            },
+            {
+              "contractId": "CBPIWR6MZ6KCT4473YIE5KDX5G4ZKQB6LLJXBCKANHUPQDGDMH7TJ524",
+              "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+              "deployedAt": "2026-12-10T20:36:03.237Z",
+              "supersededAt": "2026-12-10T20:38:44.045Z",
+              "reason": "force-redeploy",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:36:03.235Z",
+                "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+              }
+            },
+            {
+              "contractId": "CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC",
+              "wasmHash": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04",
+              "deployedAt": "2026-12-10T20:38:44.045Z",
+              "supersededAt": "2026-12-10T20:39:22.055Z",
+              "reason": "upgrade",
+              "upgradeType": "in-place",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:38:44.043Z",
+                "checksum": "6ca6a40c354fa8c2fea1034c98cae24f0301f73cc0aa89caea0cdea76b076c04"
+              }
+            },
+            {
+              "contractId": "CAC4YDCACLAKCSUE42DJOKPKMKBQN6D5VP53SHMYRQQ6SQICPTODE6OC",
+              "wasmHash": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc",
+              "deployedAt": "2026-12-10T20:39:22.053Z",
+              "supersededAt": "2026-12-10T20:39:58.116Z",
+              "reason": "upgrade",
+              "upgradeType": "new-contract",
+              "metadata": {
+                "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                "caatingaVersion": "3.14.2",
+                "network": "testnet",
+                "timestamp": "2026-12-10T20:39:22.053Z",
+                "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+              }
+            }
+          ],
+          "upgradeStrategy": "redeploy",
+          "metadata": {
+            "rustcVersion": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "caatingaVersion": "3.14.2",
+            "network": "testnet",
+            "timestamp": "2026-12-10T20:39:58.112Z",
+            "checksum": "0cb703f5ea9cb09f425970303f6ebd49ce49d4e5125c337a29e4dc1f9fa293fc"
+          }
+        }
+      },
+      "dependencyGraph": {
+        "vault": []
+      }
+    }
+  },
+  "version": 2
+}

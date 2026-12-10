@@ -1,0 +1,124 @@
+1
+00:00:00,500 --> 00:00:03,170
+Every smart contract you deploy is going to change.
+
+2
+00:00:03,220 --> 00:00:08,610
+And every time it does, the backend that depends on it is one hardcoded address away from going dark.
+
+3
+00:00:09,560 --> 00:00:10,844
+Keepers stop rebalancing.
+
+4
+00:00:10,894 --> 00:00:12,018
+Indexers miss events.
+
+5
+00:00:12,068 --> 00:00:15,433
+Bots keep signing for a contract that was replaced an hour ago.
+
+6
+00:00:15,483 --> 00:00:19,755
+On Soroban, upgrades are a feature, but most backends treat them like an outage.
+
+7
+00:00:20,705 --> 00:00:22,436
+Caatinga already knows the truth.
+
+8
+00:00:22,486 --> 00:00:26,590
+Every deploy, upgrade and redeploy is written to a versioned artifacts file.
+
+9
+00:00:26,640 --> 00:00:29,773
+Caatinga Keeper turns that file into a live control plane.
+
+10
+00:00:29,823 --> 00:00:37,704
+It resolves every contract ID from the artifacts, reloads them the moment they change, and checks the code hash on chain before trusting anything.
+
+11
+00:00:38,654 --> 00:00:41,736
+Here is a vault on Stellar testnet, deployed with Caatinga.
+
+12
+00:00:41,786 --> 00:00:50,602
+The service starts, resolves the contract from the artifacts, with no address in the code, and the keeper rebalances using a job ID the contract accepts exactly once.
+
+13
+00:00:51,552 --> 00:00:54,685
+Now, the moment that breaks most backends.
+
+14
+00:00:54,735 --> 00:00:57,034
+We upgrade the contract, live.
+
+15
+00:00:57,084 --> 00:00:58,474
+Same ID, new code.
+
+16
+00:00:58,524 --> 00:01:03,779
+The keeper notices, verifies version two on chain, and keeps working.
+
+17
+00:01:03,829 --> 00:01:08,554
+The indexer stores the old and new event formats side by side.
+
+18
+00:01:08,604 --> 00:01:09,464
+No restart.
+
+19
+00:01:10,414 --> 00:01:14,867
+Even a full redeploy, with a brand new address, is just another artifact change.
+
+20
+00:01:14,917 --> 00:01:20,777
+The keeper follows it, and the indexer keeps watching the old and the new contract, so no event is lost.
+
+21
+00:01:21,727 --> 00:01:23,258
+Then we break it on purpose.
+
+22
+00:01:23,308 --> 00:01:28,904
+The RPC goes down: retries, a circuit breaker, health reports degraded, and it recovers on its own.
+
+23
+00:01:28,954 --> 00:01:31,952
+We crash the service right after a transaction lands.
+
+24
+00:01:32,002 --> 00:01:35,339
+On restart, the job is found on chain and never sent twice.
+
+25
+00:01:35,389 --> 00:01:39,517
+And a duplicated API call, with the same idempotency key, runs only once.
+
+26
+00:01:40,467 --> 00:01:43,348
+This is lifecycle-safe infrastructure for Soroban.
+
+27
+00:01:43,398 --> 00:01:48,332
+Keepers, liquidators, oracles and indexers that keep running while contracts evolve.
+
+28
+00:01:48,382 --> 00:01:56,188
+Keys never touch the repository, every claim is backed by a testnet transaction, and our friction log goes straight back to Caatinga.
+
+29
+00:01:56,238 --> 00:01:57,184
+Caatinga Keeper.
+
+30
+00:01:57,234 --> 00:01:58,240
+Contracts change.
+
+31
+00:01:58,290 --> 00:01:59,881
+Your backend doesn't break.
+

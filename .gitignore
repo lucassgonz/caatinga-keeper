@@ -1,0 +1,27 @@
+node_modules
+.artifacts
+target
+
+# runtime state & logs
+data/
+*.log
+evidence/raw/
+
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.secret
+stellar-config.b64
+.stellar/
+identity/
+
+# video build intermediates
+video/build/
+video/frames/
+
+# test snapshots & media
+contracts/vault/test_snapshots/
+video/demo.mp4
+video/audio/
+video/voice/
