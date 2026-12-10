@@ -4,7 +4,7 @@
 Caatinga's versioned deployment artifacts, and the service keeps running through in-place upgrades,
 full redeploys, RPC outages and crashes.
 
-> 🎬 **Demo video:** _link here_ · 📦 **Repo:** https://github.com/lucassgonz/caatinga-keeper
+> 🎬 **Demo video:** https://youtu.be/xgVyk-l46pc · 📦 **Repo:** https://github.com/lucassgonz/caatinga-keeper
 
 ```
  ctg deploy / ctg upgrade ──► caatinga.artifacts.json ──(hot reload)──► Caatinga Keeper service
